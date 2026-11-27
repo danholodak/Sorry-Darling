@@ -1,18 +1,20 @@
 let latestNews = [
+    {
+     type: 'image',
+     caption: "Our next show - An ugly sweater party to celebrate Steve\'s birthday",
+     source: 'https://bandnada.com/p/86060-12-12-26-sorry-darling-ugly-sweater-party-part?ct=event',
+     image: 'assets/images/ugly-sweater-party.png'
+   },
   {
     type: 'embed',
     caption: 'Our latest playlist, inspired by our travels through the UK.',
     source: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/6OiQNA9aqYm8xgxl2DtynY?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'
   },
-   {
-    type: 'text',
-    caption: "Our next show - An ugly sweater party to celebrate Steve\'s birthday",
-    source: 'https://www.bandsintown.com/e/109138162'
-  }
 ];
 
 // latestNews can contain either:
 // { type: 'text', caption: 'A short label', source: 'https://example.com' }
+// { type: 'image', caption: 'A short label', source: 'https://example.com', image: 'assets/images/example.jpg' }
 // { type: 'embed', caption: 'A short label for the embed', source: '<iframe ...></iframe>' }
 // On the home page, append this list to the existing paragraph text.
 // If there is at least one item, start with: "Here's what we've been up to lately"
@@ -48,6 +50,28 @@ document.addEventListener('DOMContentLoaded', () => {
       link.rel = 'noopener noreferrer';
       link.textContent = item.caption || item.source;
       itemNode.appendChild(link);
+    } else if (item.type === 'image' && item.source && item.image) {
+      const caption = document.createElement('span');
+      caption.className = 'blurb-news-caption';
+      caption.textContent = item.caption || '';
+
+      const imageWrap = document.createElement('span');
+      imageWrap.className = 'blurb-news-image';
+
+      const imageLink = document.createElement('a');
+      imageLink.href = item.source;
+      imageLink.target = '_blank';
+      imageLink.rel = 'noopener noreferrer';
+
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = item.caption || '';
+      image.loading = 'lazy';
+
+      imageLink.appendChild(image);
+      imageWrap.appendChild(imageLink);
+      itemNode.appendChild(caption);
+      itemNode.appendChild(imageWrap);
     } else if (item.source) {
       const caption = document.createElement('span');
       caption.className = 'blurb-news-caption';
